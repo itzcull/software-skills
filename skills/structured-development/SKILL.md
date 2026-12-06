@@ -158,7 +158,14 @@ For evidence-based procedure assessments or proposals to improve this model, fol
 
 Users define their concrete procedures and compose the supporting skills they need. Assess those procedures against this contract; using a particular skill does not by itself establish conformance.
 
-Use [test-driven-development](../test-driven-development/SKILL.md) for its implementation cycle and phase rules, not as a replacement for this broader contract. Other implementations can use different protocols without inheriting TDD-specific requirements.
+Select skills by the work the procedure requires. These are options, not required stages:
+
+- To understand a change, use [Diffdive](../diffdive/SKILL.md) for branch history or [domain-driven design](../domain-driven-design/SKILL.md) for domain language and boundaries.
+- To make a design decision, compare options with [system design](../system-design/SKILL.md) or [design patterns](../design-patterns/SKILL.md). Use [C4 modeling](../c4-modeling/SKILL.md) to show the structure and [architecture decision records](../architecture-decision-record/SKILL.md) to record the rationale.
+- If the procedure uses test-first development, use [test-driven development](../test-driven-development/SKILL.md) for the implementation cycle. For a complete test-first feature workflow, see [autonomous engineering](../autonomous-engineering/SKILL.md). Other procedures need not use test-first development.
+- When changing existing code, use [refactorings](../refactorings/SKILL.md) for behavior-preserving changes, [semantic naming](../semantic-naming/SKILL.md) for names, or [comment guidance](../comment-guidance/SKILL.md) for source documentation.
+- To check a change, use [test design](../test-design/SKILL.md) to select tests and [code review](../code-review/SKILL.md) to assess the change. For a deployable service, use [twelve-factor](../twelve-factor/SKILL.md) to check deployment concerns.
+- For a dependency change, use [package upgrader](../package-upgrader/SKILL.md). For repository work, use [Git conventions](../git-conventions/SKILL.md) for commits and [sync branch](../sync-branch/SKILL.md) to bring a branch up to date.
 
 ## Researched examples
 

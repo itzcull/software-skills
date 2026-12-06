@@ -10,14 +10,6 @@ metadata:
 
 Provide comprehensive reference material on Domain-Driven Design. Covers the strategic patterns for organising complex domains and the tactical patterns for implementing domain models in code.
 
-## Relationship to structured development
-
-Within [structured development](../structured-development/SKILL.md), this skill supports [intent clarification](../structured-development/SKILL.md#1-establish-intent-and-boundaries), [work structuring](../structured-development/SKILL.md#2-structure-the-work), and [implementation decisions](../structured-development/SKILL.md#4-execute-the-increment) through domain language and models. Use strategic guidance when boundaries or ownership are uncertain, and tactical guidance when implementing behavior within an understood context. Bounded contexts are domain boundaries, not mandatory development loops.
-
-Start from stakeholder examples, business rules, existing terminology, and known ownership constraints. Return a proposed or revised model with its supporting examples, boundary relationships, and unresolved domain questions. The enclosing procedure uses that understanding to select behaviors and evaluation criteria.
-
-A plausible model is not evidence that domain experts agree or that implementation preserves its rules. Return conflicting meanings and decisions that change scope to the user or domain decision-maker before treating them as settled. This skill does not require every procedure to adopt DDD.
-
 ## When to use
 
 - Modeling a new domain or bounded context
@@ -40,7 +32,7 @@ A plausible model is not evidence that domain experts agree or that implementati
 ## Related skills
 
 - Load `design-patterns` for Repository and Specification patterns
-- Domain modeling can be performed directly. Use an available advisor only when delegation is explicitly authorized; no particular agent is required.
+- Use the `domain-designer` agent for interactive DDD modeling
 
 ## Reference files
 
