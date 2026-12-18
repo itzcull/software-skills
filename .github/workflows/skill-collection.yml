@@ -6,4 +6,4 @@ permissions:
 
 jobs:
   layout:
-    uses: itzcull/space-type-registry/.github/workflows/skill-collection.yml@2d747616ac43400b55d2219cd7cbdf03626960b2
+    uses: itzcull/space-type-registry/.github/workflows/skill-collection.yml@6ab0524693c7a33540407b2ae1073b3d44ebe96f

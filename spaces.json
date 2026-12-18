@@ -6,9 +6,9 @@
       "types": [
         "skill-collection"
       ],
-      "url": "https://raw.githubusercontent.com/itzcull/space-type-registry/2d747616ac43400b55d2219cd7cbdf03626960b2/bundles/skill-collection/1.0.0.json",
-      "release": "1.0.0",
-      "sha256": "839bb0ac671f99a6967eb073c4b048e1c6d34306d9c08cbada0eaec3f47e02b3"
+      "url": "https://raw.githubusercontent.com/itzcull/space-type-registry/6ab0524693c7a33540407b2ae1073b3d44ebe96f/bundles/skill-collection/2.0.0.json",
+      "release": "2.0.0",
+      "sha256": "0e7f5e0128817646a1b0fe2c1701cc982a8dcef8f356e98064cb82108527c79c"
     }
   },
   "root": "repository",

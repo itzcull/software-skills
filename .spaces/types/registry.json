@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "1.0.0",
+  "release": "2.0.0",
   "types": {
     "skill-collection": {
       "kind": "folder",
@@ -10,29 +10,7 @@
     },
     "skill": {
       "kind": "folder",
-      "namingRule": "[a-z0-9]+(-[a-z0-9]+)*",
-      "requires": {
-        "SKILL.md": "instructions"
-      },
-      "accepts": [
-        "support"
-      ]
-    },
-    "instructions": {
-      "kind": "file",
-      "extensions": [
-        "md"
-      ],
-      "requires": {
-        "fields": [
-          "name",
-          "description"
-        ]
-      }
-    },
-    "support": {
-      "kind": "folder",
-      "namingRule": "assets|evals|examples|references|rules|scripts"
+      "namingRule": "[\\p{Ll}\\p{Lo}\\p{Lm}\\p{N}]+(-[\\p{Ll}\\p{Lo}\\p{Lm}\\p{N}]+)*"
     }
   }
 }
