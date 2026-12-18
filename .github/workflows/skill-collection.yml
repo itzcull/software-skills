@@ -1,0 +1,9 @@
+name: Skill collection
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    uses: itzcull/space-type-registry/.github/workflows/skill-collection.yml@2d747616ac43400b55d2219cd7cbdf03626960b2
