@@ -6,4 +6,36 @@ permissions:
 
 jobs:
   layout:
-    uses: itzcull/space-type-registry/.github/workflows/skill-collection.yml@d14f169156ffb367243b93286cd86462f443e9c2
+    name: layout / check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      REGISTRY_REVISION: d0200fb9723d5e6f4e0b7765a54e4a99c08c1ded
+      REGISTRY_REPOSITORY: itzcull/space-type-registry
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: collection
+      - name: Locate the registry by ID during its rename
+        id: registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=$(gh api repositories/1502109256 --jq .full_name)
+          case "$repo" in
+            itzcull/space-type-registry|itzcull/spaces-type-registry) echo "repo=$repo" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ steps.registry.outputs.repo }}
+          ref: ${{ env.REGISTRY_REVISION }}
+          persist-credentials: false
+          path: registry
+      - name: Check the pinned layout and required files
+        working-directory: collection
+        run: python3 -I ../registry/validate-policy.py "$REGISTRY_REVISION" "$REGISTRY_REPOSITORY"
+      - uses: itzcull/spaces@8ff936995ad603372f5719dcd2eb6b730ec608df
+        with:
+          path: collection
