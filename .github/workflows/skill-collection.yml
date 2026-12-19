@@ -10,32 +10,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      REGISTRY_REVISION: d0200fb9723d5e6f4e0b7765a54e4a99c08c1ded
-      REGISTRY_REPOSITORY: itzcull/space-type-registry
+      REGISTRY_REVISION: 39fe090226b5ab0a0e6cc0b4553eef905ff57183
+      REGISTRY_REPOSITORY: itzcull/spaces
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           path: collection
-      - name: Locate the registry by ID during its rename
-        id: registry
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          repo=$(gh api repositories/1502109256 --jq .full_name)
-          case "$repo" in
-            itzcull/space-type-registry|itzcull/spaces-registry) echo "repo=$repo" >> "$GITHUB_OUTPUT" ;;
-            *) exit 1 ;;
-          esac
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: ${{ steps.registry.outputs.repo }}
+          repository: ${{ env.REGISTRY_REPOSITORY }}
           ref: ${{ env.REGISTRY_REVISION }}
           persist-credentials: false
-          path: registry
+          path: spaces
       - name: Check the pinned layout and required files
         working-directory: collection
-        run: python3 -I ../registry/validate-policy.py "$REGISTRY_REVISION" "$REGISTRY_REPOSITORY"
-      - uses: itzcull/spaces/.github/actions/check@3b2664c326c0cfaf38f80f00b1890fe594eb51ff
+        run: python3 -I ../spaces/registry/validate-policy.py "$REGISTRY_REVISION" "$REGISTRY_REPOSITORY"
+      - uses: ./spaces/.github/actions/check
         with:
           path: collection
