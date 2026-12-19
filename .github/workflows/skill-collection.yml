@@ -24,7 +24,7 @@ jobs:
         run: |
           repo=$(gh api repositories/1502109256 --jq .full_name)
           case "$repo" in
-            itzcull/space-type-registry|itzcull/spaces-type-registry) echo "repo=$repo" >> "$GITHUB_OUTPUT" ;;
+            itzcull/space-type-registry|itzcull/spaces-registry) echo "repo=$repo" >> "$GITHUB_OUTPUT" ;;
             *) exit 1 ;;
           esac
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -36,6 +36,6 @@ jobs:
       - name: Check the pinned layout and required files
         working-directory: collection
         run: python3 -I ../registry/validate-policy.py "$REGISTRY_REVISION" "$REGISTRY_REPOSITORY"
-      - uses: itzcull/spaces@8ff936995ad603372f5719dcd2eb6b730ec608df
+      - uses: itzcull/spaces/.github/actions/check@3b2664c326c0cfaf38f80f00b1890fe594eb51ff
         with:
           path: collection
